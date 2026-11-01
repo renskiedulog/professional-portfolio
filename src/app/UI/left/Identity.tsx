@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/tooltip";
 import { Badge } from "@/components/ui/badge";
 import { getStatus, states, StatusType } from "@/app/(pages)/services/page";
-import Image from "next/image";
+import AvatarSwitch from "./AvatarSwitch";
 
 export const revalidate = 3600;
 
@@ -24,15 +24,7 @@ const Identity = async () => {
   return (
     <div className="flex flex-col items-center">
       <div className="relative">
-        <Image
-          src="/me.webp"
-          alt="renato-dulog"
-          className="object-cover object-bottom size-28 rounded-full border"
-          loading="eager"
-          fetchPriority="high"
-          width={100}
-          height={100}
-        />
+        <AvatarSwitch />
         <Tooltip>
           <TooltipTrigger asChild>
             <div

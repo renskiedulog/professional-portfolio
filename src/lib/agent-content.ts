@@ -239,6 +239,7 @@ export const buildLlmsTxt = (
     "## Pages",
     [
       line("Home", SITE_URL, "Bio, skills, work experience, education, featured projects and testimonials"),
+      line("About", `${SITE_URL}/about`, "Who Renato Dulog is: role, background and profiles"),
       line("Works", `${SITE_URL}/works`, "All projects"),
       line("Blog", `${SITE_URL}/blog`, "All blog posts"),
       line("Services", `${SITE_URL}/services`, "Freelance services, pricing and workflow"),

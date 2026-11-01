@@ -1,10 +1,15 @@
 import React from "react";
 import Heading from "../global-components/heading";
+import Link from "next/link";
 
 const AboutMe = () => {
   return (
     <section id="about-me" className="space-y-3">
-      <Heading>About Me</Heading>
+      <Heading>
+        <Link href="/about" className="hover:underline">
+          About Me
+        </Link>
+      </Heading>
       <p>
         In late 2022, I discovered programming and immediately realized it was
         something I really had great affinity with. My passion for computer and
