@@ -1,8 +1,9 @@
 "use client";
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { ArrowLeft, ChevronRight, RotateCcw, BookOpen, FlaskConical, Puzzle, PencilLine, Keyboard, Type, Library, Repeat, Languages, Timer, Search, ArrowUpDown } from "lucide-react";
+import { ArrowLeft, ChevronRight, RotateCcw, BookOpen, FlaskConical, Puzzle, PencilLine, Keyboard, Type, Library, Repeat, Languages, Timer, Search, ArrowUpDown, ArrowDownToLine } from "lucide-react";
 import BackButton from "@/app/UI/global-components/back-button";
 import KanjiStudyMode from "./kanji-study.client";
+import KanaDropMode from "./kana-drop.client";
 import {
   hiraganaCards, hiraganaRows, hiraganaYoonRows, buildKanaCards,
   type KanaSet, type KanaRow, type YoonRow,
@@ -17,7 +18,7 @@ import { numberCards } from "../_data/numbers";
 type DeckKey = "hiragana" | "katakana" | "kanji" | "vocabulary" | "particles" | "numbers";
 type Mode =
   | "select" | "learning" | "test" | "type" | "match" | "fillinblank" | "write" | "study"
-  | "reverse" | "reading" | "timeattack" | "oddone" | "sort";
+  | "reverse" | "reading" | "timeattack" | "oddone" | "sort" | "drop";
 type FlashCard = { front: string; back: string; reading?: string };
 type MatchTile = { id: number; pairId: number; content: string; isKana: boolean };
 type FillQuestion = { before: string; after: string; romaji: string; en: string; answer: string; choices: string[] };
@@ -1938,6 +1939,22 @@ function ModeSelect({ info, deck, kanaSet, onToggleKanaSet, cardCount, onSelect 
               </div>
             </button>
           )}
+
+          {isKana && (
+            <button
+              onClick={() => onSelect("drop")}
+              className="border-2 border-border rounded-2xl p-7 text-left group hover:border-foreground/50 hover:shadow-[0_4px_24px_rgba(0,0,0,0.07)] hover:-translate-y-0.5 transition-all duration-200 active:scale-[0.99]"
+            >
+              <ArrowDownToLine size={28} className="mb-4 opacity-70" />
+              <div className="font-bold text-lg mb-2">Kana Drop</div>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Kana rain down. Drag each one into its row&apos;s bucket — か goes to k row — before it hits the floor. Three lives.
+              </p>
+              <div className="mt-6 flex items-center gap-1.5 text-sm font-semibold group-hover:gap-2.5 transition-all">
+                Start Dropping <ChevronRight size={14} />
+              </div>
+            </button>
+          )}
         </div>
       </div>
     </div>
@@ -2048,6 +2065,9 @@ export default function DeckClient({ deck }: { deck: DeckKey }) {
       )}
       {mode === "sort" && (
         <RowSortGame groups={charGroups} label={info.label} onBack={handleBack} />
+      )}
+      {mode === "drop" && (
+        <KanaDropMode groups={charGroups} deck={deck} label={info.label} onBack={handleBack} />
       )}
       {mode === "study" && <KanjiStudyMode onBack={handleBack} />}
       {mode === "write" && (
