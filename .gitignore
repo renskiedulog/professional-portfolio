@@ -53,3 +53,5 @@ commits.tsx
 
 .claude
 .impeccable
+# bun (npm + package-lock.json is the package manager)
+bun.lockb
